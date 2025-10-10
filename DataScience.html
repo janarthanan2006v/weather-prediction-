@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prince Society of Data Science (PSDS)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font (or Poppins/Inter via Tailwind config) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configure Tailwind to use the custom color palette and Inter font */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-bg': '#FFFFFF',
+                        'secondary-bg': '#F8FAFC',
+                        'accent-blue': '#0078FF',
+                        'accent-green': '#00C9A7',
+                        'text-dark': '#1E293B',
+                        'text-slate': '#475569',
+                        'footer-bg': '#F1F5F9',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 10px rgba(0, 0, 0, 0.05)',
+                        'lg': '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02)',
+                    }
+                }
+            }
+        }
+
+        /* Custom Styles for Animations and Layout */
+        body {
+            color: var(--text-dark);
+            background-color: var(--primary-bg);
+            /* Smooth scroll for anchor links */
+            scroll-behavior: smooth;
+        }
+
+        .section-padding {
+            padding: 4rem 1rem; /* Default mobile padding */
+        }
+
+        @media (min-width: 640px) {
+            .section-padding {
+                padding: 6rem 2rem;
+            }
+        }
+
+        /* Custom glow effect for the primary button */
+        .btn-glow {
+            transition: all 0.3s ease;
+            box-shadow: 0 0px 5px rgba(0, 120, 255, 0.3), 0 0px 20px rgba(0, 120, 255, 0.1);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0px 15px rgba(0, 120, 255, 0.6), 0 0px 30px rgba(0, 120, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Fade-in animation class (JS adds/removes 'is-visible') */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+            height: 4rem; /* Slightly reduced height */
+        }
+
+        /* Hero Background - Abstract Wave Gradient */
+        .hero-background {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 50%, #F8FAFC 100%);
+        }
+
+        /* Card Hover Effect */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.05), 0 10px 10px rgba(0,0,0,0.02);
+        }
+
+        /* Scroll to Top Button */
+        #scrollTopBtn {
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body class="font-sans text-text-dark antialiased">
+    <!-- 1. Header / Navbar -->
+    <header id="navbar" class="navbar fixed top-0 w-full bg-primary-bg z-50 h-16 flex items-center">
+        <div class="container mx-auto flex items-center justify-between px-4 lg:px-8">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center space-x-2 text-xl font-bold text-accent-blue transition duration-300 hover:text-accent-green">
+                <img src="C:\Users\Jana\Documents\Data Science club\logo.jpg" alt="Data Science Club Logo" class="h-8 w-8 object-contain" />
+                      <span>Data Science Club</span>
+            </a>
+
+            <!-- Navigation Links (Hidden on mobile) -->
+            <nav class="hidden lg:flex space-x-6 text-text-slate font-medium">
+                <a href="#home" class="hover:text-accent-blue transition duration-300 nav-link">Home</a>
+                <a href="#about" class="hover:text-accent-blue transition duration-300 nav-link">About</a>
+                <a href="#objectives" class="hover:text-accent-blue transition duration-300 nav-link">Objectives</a>
+                <a href="#events" class="hover:text-accent-blue transition duration-300 nav-link">Events</a>
+                <a href="#team" class="hover:text-accent-blue transition duration-300 nav-link">Team</a>
+                <a href="#gallery" class="hover:text-accent-blue transition duration-300 nav-link">Gallery</a>
+                <a href="#join" class="hover:text-accent-blue transition duration-300 nav-link">Join</a>
+                <a href="#contact" class="hover:text-accent-blue transition duration-300 nav-link">Contact</a>
+            </nav>
+
+            <!-- Join Us Button -->
+            <a href="#join" class="hidden sm:block px-4 py-2 bg-accent-blue text-black rounded-full font-semibold btn-glow text-sm">
+                Join Us
+            </a>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="lg:hidden text-text-dark focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-primary-bg shadow-lg py-2 lg:hidden">
+            <a href="#home" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Home</a>
+            <a href="#about" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">About</a>
+            <a href="#objectives" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Objectives</a>
+            <a href="#events" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Events</a>
+            <a href="#team" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Team</a>
+            <a href="#gallery" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Gallery</a>
+            <a href="#join" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Join</a>
+            <a href="#contact" class="block px-4 py-2 text-text-dark hover:bg-secondary-bg nav-link">Contact</a>
+            <a href="#join" class="block text-center mt-2 mx-4 py-2 bg-accent-blue text-black rounded-lg font-semibold btn-glow">Join Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="home" class="hero-background pt-28 pb-20 section-padding flex items-center min-h-screen">
+            <div class="container mx-auto max-w-5xl text-center fade-in">
+                <h2 class="text-lg font-semibold text-accent-blue mb-3 tracking-widest uppercase">
+                    Prince Society of Data Science (PSDS)
+                </h2>
+                <h1 class="text-5xl sm:text-7xl font-extrabold text-text-dark leading-tight mb-6">
+                    Unlock the Power of Data
+                </h1>
+                <p class="text-xl sm:text-2xl text-text-slate mb-8 max-w-3xl mx-auto">
+                    Exploring the world of Data Science, Machine Learning, and Artificial Intelligence — one project at a time.
+                </p>
+                <!-- Club Motto -->
+                <p class="text-3xl font-bold text-accent-green mb-10 italic">
+                    "In Numbers Truth"
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#join" class="px-8 py-3 bg-accent-blue text-black rounded-full font-bold btn-glow text-lg">
+                        Join the Club
+                    </a>
+                    <a href="#events" class="px-8 py-3 text-accent-blue border-2 border-accent-blue rounded-full font-bold hover:bg-accent-blue hover:text-white transition duration-300 text-lg">
+                        View Events
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Section -->
+        <section id="about" class="bg-primary-bg section-padding">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">About Us</h2>
+                <div class="w-20 h-1 bg-accent-blue mx-auto mb-16 rounded-full fade-in"></div>
+
+                <p class="text-lg text-center text-text-slate mb-12 max-w-4xl mx-auto fade-in">
+                    The Data Science Club is a student-driven initiative that empowers learners to explore data-driven technologies. We focus on real-world problem-solving using Data Analytics, Machine Learning, and AI. Our club provides a platform for students to innovate, collaborate, and grow through workshops, hackathons, and research projects.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Mission Card -->
+                    <div class="card-hover p-8 bg-secondary-bg rounded-xl shadow-lg border-t-4 border-accent-blue fade-in">
+                        <div class="text-4xl text-accent-blue mb-4">💡</div>
+                        <h3 class="text-2xl font-bold text-text-dark mb-3">Our Mission</h3>
+                        <p class="text-text-slate">
+                           Promote the rigorous study and practice of data science, analytics, and computational reasoning as essential disciplines of modern inquiry.
+
+
+                        </p>
+                    </div>
+
+                    <!-- Vision Card -->
+                    <div class="card-hover p-8 bg-secondary-bg rounded-xl shadow-lg border-t-4 border-accent-green fade-in" style="transition-delay: 0.2s;">
+                        <div class="text-4xl text-accent-green mb-4">🚀</div>
+                        <h3 class="text-2xl font-bold text-text-dark mb-3">Our Vision</h3>
+                        <p class="text-text-slate">
+                           To cultivate a distinguished community of scholars devoted to the pursuit of knowledge, discovery, and innovation in the field of Data Science — fostering an enduring tradition of analytical excellence, intellectual curiosity, and ethical application of data for the advancement of society.
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Objectives Section -->
+        <section id="objectives" class="bg-secondary-bg section-padding">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">Our Objectives</h2>
+                <div class="w-20 h-1 bg-accent-blue mx-auto mb-16 rounded-full fade-in"></div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Objective 1 -->
+                    <div class="card-hover p-6 bg-white rounded-xl shadow-soft flex items-start space-x-4 fade-in">
+                        <div class="flex-shrink-0 text-3xl text-accent-blue">📣</div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-1">Promote Awareness</h4>
+                            <p class="text-text-slate text-sm">Raise awareness of Data Science, Machine Learning, and its transformative real-world applications across various domains.</p>
+                        </div>
+                    </div>
+
+                    <!-- Objective 2 -->
+                    <div class="card-hover p-6 bg-white rounded-xl shadow-soft flex items-start space-x-4 fade-in" style="transition-delay: 0.1s;">
+                        <div class="flex-shrink-0 text-3xl text-accent-blue">💻</div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-1">Hands-on Skill Building</h4>
+                            <p class="text-text-slate text-sm">Conduct hands-on workshops, seminars, and competitive hackathons to build practical skills.</p>
+                        </div>
+                    </div>
+
+                    <!-- Objective 3 -->
+                    <div class="card-hover p-6 bg-white rounded-xl shadow-soft flex items-start space-x-4 fade-in" style="transition-delay: 0.2s;">
+                        <div class="flex-shrink-0 text-3xl text-accent-blue">🤝</div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-1">Interdisciplinary Projects</h4>
+                            <p class="text-text-slate text-sm">Collaborate with other departments on interdisciplinary data projects to solve complex challenges.</p>
+                        </div>
+                    </div>
+
+                    <!-- Objective 4 -->
+                    <div class="card-hover p-6 bg-white rounded-xl shadow-soft flex items-start space-x-4 fade-in" style="transition-delay: 0.3s;">
+                        <div class="flex-shrink-0 text-3xl text-accent-blue">💼</div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-1">Career Preparation</h4>
+                            <p class="text-text-slate text-sm">Prepare students for data-driven careers through mentorship, guest lectures, and industry exposure.</p>
+                        </div>
+                    </div>
+
+                    <!-- Objective 5 -->
+                    <div class="card-hover p-6 bg-white rounded-xl shadow-soft flex items-start space-x-4 fade-in" style="transition-delay: 0.4s;">
+                        <div class="flex-shrink-0 text-3xl text-accent-blue">📚</div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-1">Research & Publication</h4>
+                            <p class="text-text-slate text-sm">Encourage and support student research and publication in the fields of analytics and AI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Events & Activities -->
+        <section id="events" class="bg-primary-bg section-padding">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">Events & Activities</h2>
+                <div class="w-20 h-1 bg-accent-green mx-auto mb-16 rounded-full fade-in"></div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Event Card 1: Completed -->
+                    <div class="group card-hover p-6 bg-secondary-bg rounded-xl shadow-lg border-l-4 border-gray-300 hover:border-accent-green fade-in">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">🧩</span>
+                            <span class="px-3 py-1 text-xs font-bold text-white uppercase rounded-full bg-accent-green shadow-soft">
+                                ✅ Completed
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-dark mb-2">Python for Data Science Workshop</h3>
+                        <p class="text-text-slate mb-4">A foundational hands-on session covering NumPy, Pandas, and basic data visualization.</p>
+                        <p class="text-sm font-semibold text-text-slate">Date: 15th March 2025</p>
+                    </div>
+
+                    <!-- Event Card 2: Upcoming -->
+                    <div class="group card-hover p-6 bg-secondary-bg rounded-xl shadow-lg border-l-4 border-gray-300 hover:border-accent-blue fade-in" style="transition-delay: 0.1s;">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">💡</span>
+                            <span class="px-3 py-1 text-xs font-bold text-white uppercase rounded-full bg-accent-blue shadow-soft">
+                                🔜 Upcoming
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-dark mb-2">DataHack 2025</h3>
+                        <p class="text-text-slate mb-4">Our flagship 24-hour hackathon challenging teams to solve real-world data problems.</p>
+                        <p class="text-sm font-semibold text-text-slate">Date: 28th April 2025</p>
+                    </div>
+
+                    <!-- Event Card 3: Upcoming -->
+                    <div class="group card-hover p-6 bg-secondary-bg rounded-xl shadow-lg border-l-4 border-gray-300 hover:border-accent-blue fade-in" style="transition-delay: 0.2s;">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">📊</span>
+                            <span class="px-3 py-1 text-xs font-bold text-white uppercase rounded-full bg-accent-blue shadow-soft">
+                                🔜 Upcoming
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-dark mb-2">AI Ethics Seminar</h3>
+                        <p class="text-text-slate mb-4">A discussion with industry experts on fairness, transparency, and accountability in AI systems.</p>
+                        <p class="text-sm font-semibold text-text-slate">Date: 10th May 2025</p>
+                    </div>
+
+                    <!-- Event Card 4: Ongoing -->
+                    <div class="group card-hover p-6 bg-secondary-bg rounded-xl shadow-lg border-l-4 border-gray-300 hover:border-accent-blue fade-in" style="transition-delay: 0.3s;">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">🤖</span>
+                            <span class="px-3 py-1 text-xs font-bold text-white uppercase rounded-full bg-orange-500 shadow-soft">
+                                🚀 Ongoing
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-dark mb-2">Machine Learning Bootcamp</h3>
+                        <p class="text-text-slate mb-4">An intensive 3-day program covering advanced ML algorithms and practical implementation.</p>
+                        <p class="text-sm font-semibold text-text-slate">Duration: 3 Days</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Team Section -->
+        <section id="team" class="bg-secondary-bg section-padding">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">Meet Our Core Team</h2>
+                <div class="w-20 h-1 bg-accent-blue mx-auto mb-16 rounded-full fade-in"></div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Team Member 1: President -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">🧠</div>
+                        <h3 class="text-xl font-bold text-text-dark">MR. HARSHAL V T</h3>
+                        <p class="text-accent-blue font-semibold mt-1">President</p>
+                    </div>
+
+                    <!-- Team Member 2: Vice President -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in" style="transition-delay: 0.1s;">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">💡</div>
+                        <h3 class="text-xl font-bold text-text-dark">MS. SHIVANI STALIN</h3>
+                        <p class="text-accent-blue font-semibold mt-1">Vice President</p>
+                    </div>
+
+                    <!-- Team Member 3: Secretary -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in" style="transition-delay: 0.2s;">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">🧾</div>
+                        <h3 class="text-xl font-bold text-text-dark">MR. KRISHNA KUMAR N</h3>
+                        <p class="text-accent-blue font-semibold mt-1">Secretary</p>
+                    </div>
+
+                    <!-- Team Member 4: Event Chairperson -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in" style="transition-delay: 0.3s;">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">🎤</div>
+                        <h3 class="text-xl font-bold text-text-dark">MS. RAJA BHARGAVI</h3>
+                        <p class="text-accent-blue font-semibold mt-1">Event Chairperson</p>
+                    </div>
+
+                    <!-- Team Member 5: Head of Department (Faculty) -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in" style="transition-delay: 0.4s;">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">🧑‍🏫</div>
+                        <h3 class="text-xl font-bold text-text-dark">Dr. Venkata Subramanian D.</h3>
+                        <p class="text-accent-green font-semibold mt-1">Head of the Department – IT</p>
+                    </div>
+
+                    <!-- Team Member 6: Coordinator (Faculty) -->
+                    <div class="group bg-white p-6 rounded-xl shadow-lg text-center card-hover fade-in" style="transition-delay: 0.5s;">
+                        <div class="w-28 h-28 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl">🎓</div>
+                        <h3 class="text-xl font-bold text-text-dark">MRS. LATHA M</h3>
+                        <p class="text-accent-green font-semibold mt-1">Coordinator</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Gallery Section -->
+        <section id="gallery" class="bg-primary-bg section-padding">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">Gallery</h2>
+                <div class="w-20 h-1 bg-accent-blue mx-auto mb-16 rounded-full fade-in"></div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Placeholder Images (Using picsum.photos) -->
+                    <div class="overflow-hidden rounded-lg shadow-lg aspect-square fade-in">
+                        <img src="C:\Users\Jana\Documents\Data Science club\644a18b637053fa3709c5ba2_what-is-data-science.jpg">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.1s;">
+                        <img src="C:\Users\Jana\Documents\Data Science club\images.jpg">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.2s;">
+                        <img src="C:\Users\Jana\Documents\Data Science club\Concepts-related-to-data-science.png">
+                    </div>
+                    <div class="hidden md:block overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.3s;">
+                        <img src="C:\Users\Jana\Documents\Data Science club\DS_MLRelationship.jpg">
+                    </div>
+                    <div class="hidden md:block overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.4s;">
+                        <img src="C:\Users\Jana\Documents\Data Science club\Fields-Related-to-Data-Science.png">
+                    </div>
+                    <div class="hidden md:block overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.5s;">
+                        <img src="C:\Users\Jana\Documents\Data Science club\images.png">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.6s;">
+                        <img src="https://picsum.photos/400/400?random=7" alt="Gallery Image 7" class="w-full h-full object-cover transition duration-500 ease-in-out hover:scale-110">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-lg aspect-square fade-in" style="transition-delay: 0.7s;">
+                        <img src="https://picsum.photos/400/400?random=8" alt="Gallery Image 8" class="w-full h-full object-cover transition duration-500 ease-in-out hover:scale-110">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Join Us Section -->
+        <section id="join" class="section-padding" style="background: linear-gradient(to top right, #F0F9FF 0%, #FFFFFF 100%);">
+            <div class="container mx-auto max-w-4xl text-center p-8 bg-white rounded-2xl shadow-lg fade-in">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-text-dark mb-4">Be a Part of the Data Revolution</h2>
+                <p class="text-xl text-text-slate mb-8">
+                    Join our community of data enthusiasts and contribute to cutting-edge analytics and AI initiatives. Your journey into data-driven innovation starts here.
+                </p>
+                <button id="register-btn" class="px-10 py-4 bg-accent-green text-black rounded-full font-bold text-xl btn-glow hover:bg-[#00b393] transition duration-300">
+                    Register Now
+                </button>
+            </div>
+        </section>
+
+        <!-- 9. Contact Section -->
+        <section id="contact" class="bg-secondary-bg section-padding">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-extrabold text-center text-text-dark mb-4 fade-in">Get In Touch</h2>
+                <div class="w-20 h-1 bg-accent-blue mx-auto mb-16 rounded-full fade-in"></div>
+
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="fade-in">
+                        <div class="text-4xl text-accent-blue mb-3">📍</div>
+                        <p class="font-semibold text-text-dark">Location</p>
+                        <p class="text-text-slate text-sm">Dept. of Information Technology, <br> Prince Shri Venkateshwara Padmavathy Engineering College</p>
+                    </div>
+                    <div class="fade-in" style="transition-delay: 0.1s;">
+                        <div class="text-4xl text-accent-blue mb-3">📧</div>
+                        <p class="font-semibold text-text-dark">Email</p>
+                        <p class="text-text-slate text-sm">datascienceclub@psvpe.edu.in</p>
+                    </div>
+                    <div class="fade-in" style="transition-delay: 0.2s;">
+                        <div class="text-4xl text-accent-blue mb-3">🌐</div>
+                        <p class="font-semibold text-text-dark">Website</p>
+                        <p class="text-text-slate text-sm">www.datascienceclub.psvpe.edu.in</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center space-x-6 mt-16 fade-in" style="transition-delay: 0.3s;">
+                    <!-- Social Icons (Using large emojis for simplicity) -->
+                    <a href="#" class="text-4xl text-text-slate hover:text-red-500 transition duration-300 transform hover:scale-110" aria-label="Instagram">📸</a>
+                    <a href="#" class="text-4xl text-text-slate hover:text-accent-blue transition duration-300 transform hover:scale-110" aria-label="LinkedIn">🔗</a>
+                    <a href="#" class="text-4xl text-text-slate hover:text-gray-800 transition duration-300 transform hover:scale-110" aria-label="GitHub">⚙️</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="bg-footer-bg py-8">
+        <div class="container mx-auto px-4 lg:px-8 text-center text-sm text-text-slate">
+            <div class="flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-4 mb-4">
+                <a href="#" class="hover:text-accent-blue transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-accent-blue transition duration-300">Terms of Service</a>
+                <a href="#" class="hover:text-accent-blue transition duration-300">Feedback</a>
+            </div>
+            <p>
+                &copy; 2025 Data Science Club | Powered by Students of Prince Shri Venkateshwara Padmavathy Engineering College
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-top floating button -->
+    <button id="scrollTopBtn" title="Go to top" class="fixed bottom-6 right-6 p-3 bg-accent-blue text-white rounded-full shadow-lg btn-glow opacity-0 pointer-events-none z-40">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- Internal JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const sections = document.querySelectorAll('.fade-in');
+            const registerBtn = document.getElementById('register-btn');
+
+            // --- Sticky and Shrinking Navbar Logic ---
+            const handleScroll = () => {
+                // Navbar scroll effect
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Scroll-to-top button visibility
+                if (window.scrollY > 400) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                    scrollTopBtn.classList.add('opacity-100');
+                } else {
+                    scrollTopBtn.classList.remove('opacity-100');
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- Scroll to Top Functionality ---
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- Intersection Observer for Fade-in Sections ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the section is visible
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            };
+
+            const intersectionObserver = new IntersectionObserver(observerCallback, observerOptions);
+
+            sections.forEach(section => {
+                intersectionObserver.observe(section);
+            });
+
+            // --- Register Button Functionality (JS Popup) ---
+            registerBtn.addEventListener('click', () => {
+                // Using console.log as an alert replacement, as per instructions, but using a custom message box is better practice.
+                // Since this is a self-contained HTML file for a web page, the closest functional equivalent is a simple console message
+                // or a custom div, but sticking to the prompt's request for an alert replacement:
+                
+                // For this environment, using `alert()` is explicitly disallowed. I will use a simple console message and a mock modal message in a custom div.
+                const mockAlert = document.createElement('div');
+                mockAlert.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]';
+                mockAlert.innerHTML = `
+                    <div class="bg-white p-8 rounded-lg shadow-2xl max-w-sm text-center card-hover">
+                        <h3 class="text-2xl font-bold text-accent-blue mb-4">Registration Update!</h3>
+                        <p class="text-text-slate mb-6">Registration form coming soon! Keep an eye on our events page for the official launch.</p>
+                        <button class="px-6 py-2 bg-accent-blue text-white rounded-full font-semibold transition hover:bg-[#005cc4]" onclick="this.parentNode.parentNode.remove()">
+                            Close
+                        </button>
+                    </div>
+                `;
+                document.body.appendChild(mockAlert);
+            });
+
+            // --- Smooth Scroll for all internal links (Redundant due to CSS scroll-behavior: smooth, but good for older browsers/consistency) ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
